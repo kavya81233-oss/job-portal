@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Portal</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #d0dfeb, #b3f4f8);
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 150px;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            background: rgb(236, 130, 24);
+            color: #bcc4cd;
+        }
+
+        .register-btn {
+            background: #ff7b00;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1> Job Portal</h1>
+    <p>Find your dream job or post jobs easily</p>
+
+    <button class="login-btn" onclick="goToLogin()">Login</button>
+    <button class="register-btn" onclick="goToRegister()">Register</button>
+</div>
+
+<script>
+function goToLogin() {
+    window.location.href = "login.html";
+}
+
+function goToRegister() {
+    window.location.href = "register.html";
+}
+</script>
+
+</body>
+</html>

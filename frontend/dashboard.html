@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+</head>
+
+<body>
+
+<h2 id="welcome"></h2>
+
+<button onclick="logout()">Logout</button>
+
+<h3>Add Job</h3>
+<input id="title" placeholder="Title">
+<input id="company" placeholder="Company">
+<input id="location" placeholder="Location">
+<button onclick="addJob()">Add</button>
+
+<h3>All Jobs</h3>
+<div id="jobs"></div>
+
+<h3>Applied Jobs</h3>
+<div id="applied"></div>
+
+<script>
+
+const userEmail = localStorage.getItem("userEmail");
+const userName = localStorage.getItem("userName");
+
+document.getElementById("welcome").innerText = "Welcome " + userName;
+
+// LOGOUT
+function logout(){
+    localStorage.clear();
+    window.location.href="login.html";
+}
+
+// ADD JOB
+function addJob(){
+
+    const title = document.getElementById("title").value;
+    const company = document.getElementById("company").value;
+    const location = document.getElementById("location").value;
+
+    fetch("http://localhost:5000/add-job",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({ title, company, location })
+    })
+    .then(res=>res.text())
+    .then(data=>{
+        alert(data);
+        loadJobs();
+    });
+}
+
+// LOAD JOBS
+function loadJobs(){
+    fetch("http://localhost:5000/jobs")
+    .then(res=>res.json())
+    .then(data=>{
+
+        document.getElementById("jobs").innerHTML="";
+
+        data.forEach(j=>{
+            document.getElementById("jobs").innerHTML += `
+            <div style="border:1px solid black; margin:10px; padding:10px;">
+                <b>${j.title}</b><br>
+                ${j.company} - ${j.location || "No location"}<br>
+
+                <button onclick="applyJob('${j._id}','${j.title}','${j.company}')">Apply</button>
+                <button onclick="deleteJob('${j._id}')">Delete</button>
+            </div>
+            `;
+        });
+    });
+}
+
+// DELETE
+function deleteJob(id){
+    fetch(`http://localhost:5000/delete-job/${id}`,{
+        method:"DELETE"
+    })
+    .then(res=>res.text())
+    .then(()=>{
+        loadJobs();
+    });
+}
+
+function applyJob(id,title,company){
+
+const userEmail = localStorage.getItem("userEmail");
+
+console.log(userEmail); // 🔥 ADD THIS
+
+fetch("http://localhost:5000/apply",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+    userEmail,
+    jobId:id,
+    title,
+    company
+})
+})
+.then(res=>res.text())
+.then(data=>{
+    alert(data);
+    loadApplied();
+});
+}
+
+// LOAD APPLIED JOBS
+function loadApplied(){
+
+const email = localStorage.getItem("userEmail");
+
+fetch(`http://localhost:5000/applications/${email}`)
+.then(res=>res.json())
+.then(data=>{
+
+console.log(data); // 🔥 DEBUG
+
+const appliedDiv = document.getElementById("applied");
+appliedDiv.innerHTML="";
+
+data.forEach(a=>{
+appliedDiv.innerHTML += `
+<div>${a.title} - ${a.company}</div>
+`;
+});
+
+});
+}
+// LOAD ALL
+loadJobs();
+loadApplied();
+
+</script>
+
+</body>
+</html>

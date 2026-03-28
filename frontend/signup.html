@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+</head>
+
+<body>
+
+<h2>Signup</h2>
+
+<input type="text" id="name" placeholder="Enter Name"><br><br>
+<input type="email" id="email" placeholder="Enter Email"><br><br>
+<input type="password" id="password" placeholder="Enter Password"><br><br>
+
+<button onclick="registerUser()">Signup</button>
+
+<script>
+function registerUser() {
+
+    console.log("Button clicked");
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    console.log(name, email, password);
+
+    fetch("http://127.0.0.1:5000/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name,
+            email: email,
+            password: password
+        })
+    })
+    .then(res => {
+        console.log("Response received"); // 👈 ADD THIS
+        return res.text();
+    })
+    .then(data => {
+        console.log(data); // 👈 ADD THIS
+        alert(data);
+    })
+    .catch(err => {
+        console.log("ERROR:", err); // 👈 VERY IMPORTANT
+    });
+}
+</script>
+</body>
+</html>
